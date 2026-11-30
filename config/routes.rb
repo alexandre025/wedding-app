@@ -26,5 +26,7 @@ Rails.application.routes.draw do
     resources :families do
       resources :members, except: [ :index, :show ], controller: "family_members", shallow: true
     end
+
+    resources :imports, only: [ :new, :create, :show ]
   end
 end

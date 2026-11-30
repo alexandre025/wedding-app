@@ -1,0 +1,5 @@
+id,famille,prénom,email,âge
+1,Melchior,Mélanie,melanie@exemple.fr,Adulte
+1,Melchior,Sylvain,,Adulte
+2,Roux,Élodie,elodie@exemple.fr,
+2,Roux,Jules,,Enfant

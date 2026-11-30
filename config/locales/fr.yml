@@ -74,6 +74,7 @@ fr:
         title: Familles invitées
         intro: Chaque invité se connecte au formulaire avec son adresse email et répond pour sa famille.
         add: Ajouter une famille
+        import: Importer un CSV
         search_label: Rechercher
         search_placeholder: Nom, prénom ou email…
         search_clear: Effacer la recherche
@@ -158,6 +159,43 @@ fr:
         updated: "%{name} modifié·e"
       destroy:
         destroyed: "%{name} retiré·e"
+    imports:
+      new:
+        title: Importer la liste des invités
+        intro: Exportez le tableur au format CSV (Fichier › Télécharger › CSV) et déposez-le ici. Les familles et les invités déjà présents ne sont pas modifiés ; seuls les nouveaux sont ajoutés.
+        columns_title: Colonnes attendues
+        columns_hint: Une ligne par invité. Les lignes d’une même famille partagent le même id, ce qui distingue deux familles du même nom.
+        columns:
+          id: id
+          family: famille
+          first_name: prénom
+          email: email
+          age: âge
+        column_notes:
+          id: Numéro de la famille dans le tableur, obligatoire.
+          family: Nom de la famille, obligatoire.
+          first_name: Prénom de l’invité, obligatoire.
+          email: Facultatif.
+          age: Bébé, Enfant, Adolescent ou Adulte. Vide pour Adulte.
+        file_label: Fichier CSV
+        submit: Importer
+      create:
+        imported: Import terminé
+      show:
+        title: Import du %{date}
+        back: ← Toutes les familles
+        stats:
+          families_created: Nouvelles familles
+          members_added: Invités ajoutés
+          members_present: Déjà présents
+        changed_title: Ajouts
+        unchanged_title: Familles inchangées
+        nothing_changed: "Rien de nouveau dans ce fichier : tout était déjà là."
+        created: Nouvelle famille
+        existing: Famille existante
+        added: Ajouté
+        present: Déjà présent
+        no_email: Pas d’adresse
 
   nav:
     label: Navigation principale
@@ -331,6 +369,19 @@ fr:
           attributes:
             base:
               unanswered: Indiquez pour chaque personne si elle sera présente.
+        admin/import_form:
+          attributes:
+            file:
+              blank: Choisissez un fichier CSV.
+            base:
+              unreadable: Ce fichier n’est pas un CSV lisible. Exportez le tableur au format CSV et réessayez.
+              missing_columns: "Il manque des colonnes : %{columns}."
+              empty: Ce fichier ne contient aucun invité.
+              blank_id: "Ligne %{line} : indiquez l’id de la famille."
+              blank_family: "Ligne %{line} : indiquez le nom de la famille."
+              unknown_age_group: "Ligne %{line} : « %{value} » n’est pas une tranche d’âge (Bébé, Enfant, Adolescent ou Adulte)."
+              inconsistent_family: "Ligne %{line} : l’id %{id} est déjà celui de la famille %{name}."
+              row: "Ligne %{line} : %{detail}"
 
   date:
     formats:

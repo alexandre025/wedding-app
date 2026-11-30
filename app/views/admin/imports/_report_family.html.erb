@@ -1,0 +1,31 @@
+<%# locals: (family:) %>
+<li class="flex flex-col gap-3 border-b border-rule-row px-5 py-4">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+    <% if family.linkable %>
+      <%= link_to t("admin.families.family_name", name: family.name), admin_family_path(family.family_id),
+            class: "font-semibold text-sage-deep" %>
+    <% else %>
+      <span class="font-semibold"><%= t("admin.families.family_name", name: family.name) %></span>
+    <% end %>
+
+    <span class="<%= class_names('rounded-full px-2.5 py-1 text-[13px] font-semibold', 'bg-sage-pale text-sage-darker' => family.created, 'bg-ground text-ink-muted' => !family.created) %>">
+      <%= family.created ? t("admin.imports.show.created") : t("admin.imports.show.existing") %>
+    </span>
+  </div>
+
+  <ul class="flex flex-wrap gap-2">
+    <% family.members.each do |member| %>
+      <li class="<%= class_names('flex flex-col gap-0.5 rounded-[10px] border px-2.5 py-1.5', 'border-sage-light bg-sage-pale' => member.added, 'border-rule-chip bg-ground' => !member.added) %>">
+        <span class="flex items-center gap-2 text-[13px]">
+          <span class="font-semibold"><%= member.first_name %></span>
+
+          <span class="<%= class_names('text-xs', 'text-sage-darker' => member.added, 'text-ink-muted' => !member.added) %>">
+            <%= member.added ? t("admin.imports.show.added") : t("admin.imports.show.present") %>
+          </span>
+        </span>
+
+        <span class="text-xs break-words text-ink-muted"><%= member.email.presence || t("admin.imports.show.no_email") %></span>
+      </li>
+    <% end %>
+  </ul>
+</li>

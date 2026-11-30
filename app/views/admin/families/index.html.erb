@@ -5,11 +5,18 @@
     <%= render "admin/shared/page_header", title: t("admin.families.index.title"),
           intro: t("admin.families.index.intro") %>
 
-    <%= link_to new_admin_family_path,
-          class: "btn-primary" do %>
-      <%= icon("plus", class_name: "size-[18px]") %>
-      <%= t("admin.families.index.add") %>
-    <% end %>
+    <div class="flex flex-wrap gap-3">
+      <%= link_to new_admin_import_path, class: "btn-ghost gap-2" do %>
+        <%= icon("upload", class_name: "size-[18px]") %>
+        <%= t("admin.families.index.import") %>
+      <% end %>
+
+      <%= link_to new_admin_family_path,
+            class: "btn-primary" do %>
+        <%= icon("plus", class_name: "size-[18px]") %>
+        <%= t("admin.families.index.add") %>
+      <% end %>
+    </div>
   </div>
 
   <div class="flex flex-wrap gap-4">
