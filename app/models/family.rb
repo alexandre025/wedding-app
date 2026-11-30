@@ -3,6 +3,8 @@ class Family < ApplicationRecord
 
   has_many :family_members, -> { order(:id) }, dependent: :destroy
 
+  validates :import_id, uniqueness: true, allow_nil: true
+
   scope :pending, -> { where(id: FamilyMember.where(attends: nil).select(:family_id)) }
 
   scope :answered, -> { where(id: FamilyMember.select(:family_id)).where.not(id: pending.select(:id)) }

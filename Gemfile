@@ -67,6 +67,8 @@ gem "hyperactiveform", "~> 0.5.0"
 
 gem "ransack"
 
+gem "csv"
+
 gem "logtail-rails", "~> 0.3.1"
 gem "sentry-ruby", "~> 7.3"
 gem "sentry-rails", "~> 7.3"

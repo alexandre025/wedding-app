@@ -1,0 +1,51 @@
+<% title = t("admin.imports.show.title", date: l(@report.imported_at.to_date, format: :long)) %>
+<% content_for :title, title %>
+
+<main class="admin-main max-w-[1000px] gap-7">
+  <div class="flex flex-col gap-2.5">
+    <%= link_to t("admin.imports.show.back"), admin_families_path, class: "text-sm font-semibold text-sage-deep" %>
+
+    <%= render "admin/shared/page_header", title: %>
+  </div>
+
+  <div class="flex flex-wrap gap-4">
+    <%= render "admin/families/stat_card", caption: t("admin.imports.show.stats.families_created"),
+          value: @report.families_created_count, emphasis: true %>
+
+    <%= render "admin/families/stat_card", caption: t("admin.imports.show.stats.members_added"),
+          value: @report.members_added_count, emphasis: true %>
+
+    <%= render "admin/families/stat_card", caption: t("admin.imports.show.stats.members_present"),
+          value: @report.members_present_count %>
+  </div>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="card-title"><%= t("admin.imports.show.changed_title") %></h2>
+
+    <div class="rounded-2xl border border-rule-sage bg-white">
+      <% if @report.changed_families.any? %>
+        <ul class="flex flex-col [&>li:last-child]:border-b-0">
+          <%= render partial: "admin/imports/report_family", collection: @report.changed_families, as: :family %>
+        </ul>
+      <% else %>
+        <%= render "admin/shared/empty_state", message: t("admin.imports.show.nothing_changed") %>
+      <% end %>
+    </div>
+  </section>
+
+  <% if @report.unchanged_families.any? %>
+    <%= render "admin/shared/card", title: t("admin.imports.show.unchanged_title") do %>
+      <ul class="flex flex-wrap gap-2">
+        <% @report.unchanged_families.each do |family| %>
+          <li class="rounded-full border border-rule-chip bg-ground px-3 py-1 text-[13px]">
+            <% if family.linkable %>
+              <%= link_to family.name, admin_family_path(family.family_id) %>
+            <% else %>
+              <%= family.name %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  <% end %>
+</main>

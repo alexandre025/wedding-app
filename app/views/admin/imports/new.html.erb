@@ -1,0 +1,37 @@
+<% content_for :title, t("admin.imports.new.title") %>
+
+<main class="admin-main max-w-[760px] gap-6">
+  <div class="flex flex-col gap-2.5">
+    <%= link_to t("admin.imports.show.back"), admin_families_path, class: "text-sm font-semibold text-sage-deep" %>
+
+    <%= render "admin/shared/page_header", title: t("admin.imports.new.title"), intro: t("admin.imports.new.intro") %>
+  </div>
+
+  <%= render "admin/shared/card", title: t("admin.imports.new.columns_title") do %>
+    <p class="text-[15px] text-ink-muted"><%= t("admin.imports.new.columns_hint") %></p>
+
+    <dl class="flex flex-col">
+      <% %w[id family first_name email age].each do |column| %>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 border-b border-rule-row py-2.5 last:border-b-0">
+          <dt class="w-24 font-semibold"><%= t("admin.imports.new.columns.#{column}") %></dt>
+          <dd class="text-[15px] text-ink-muted"><%= t("admin.imports.new.column_notes.#{column}") %></dd>
+        </div>
+      <% end %>
+    </dl>
+  <% end %>
+
+  <%= form_with model: @form, scope: :import, url: admin_imports_path, multipart: true,
+        class: "flex flex-col gap-5 rounded-2xl border border-rule-sage bg-white p-5 md:p-7" do |f| %>
+    <%= render "admin/shared/form_errors", form: @form %>
+
+    <div class="flex flex-col gap-1.5">
+      <%= f.label :file, t("admin.imports.new.file_label"), class: "text-[15px] font-semibold" %>
+      <%= f.file_field :file, accept: ".csv,text/csv", class: "text-[15px] file:btn-ghost-sm file:mr-3 file:bg-white" %>
+    </div>
+
+    <div class="flex flex-wrap justify-end gap-3">
+      <%= link_to t("admin.cancel"), admin_families_path, class: "btn-ghost" %>
+      <%= f.submit t("admin.imports.new.submit"), class: "h-12 rounded-full bg-sage-deep px-6 font-semibold text-ground" %>
+    </div>
+  <% end %>
+</main>
