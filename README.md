@@ -22,7 +22,7 @@ is managed there, and each family's page shows the RSVP link to send out.
 
 ## Getting started
 
-Ruby 4.0.10 (see `.ruby-version`) and Node 24 (see `.node-version`) are needed —
+Ruby 4.1.0 (see `.ruby-version`) and Node 24 (see `.node-version`) are needed —
 Node only for the Herb linter and formatter, never for the asset build.
 
 ```sh
