@@ -218,6 +218,9 @@ fr:
         dress:
           name: Tenue
           body: Pas de dress code, venez comme vous êtes. Calechemise autorisé !
+        pets:
+          name: Animaux
+          body: Nous aimons les animaux, mais pour le confort de tous, merci de laisser vos compagnons à quatre pattes à la maison.
         contact:
           name: Une question ?
           people:

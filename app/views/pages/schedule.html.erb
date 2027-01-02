@@ -47,6 +47,11 @@
         <% end %>
 
         <%= render layout: "pages/info_card",
+              locals: { icon_name: "paw", name: cards[:pets][:name] } do %>
+          <p class="text-sm leading-relaxed text-ink-muted lg:text-[15px]"><%= cards[:pets][:body] %></p>
+        <% end %>
+
+        <%= render layout: "pages/info_card",
               locals: { icon_name: "phone", name: cards[:contact][:name] } do %>
           <% cards[:contact][:people].each do |person| %>
             <p class="text-sm leading-relaxed text-ink-muted lg:text-[15px]">
