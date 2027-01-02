@@ -32,7 +32,7 @@
             <%= cards[:access][:body] %>
           </p>
 
-          <%= link_to cards[:access][:link], t("wedding.maps_url"),
+          <%= link_to cards[:access][:link], Rails.application.config.x.venue_maps_url,
                 class: "inline-flex min-h-11 items-center text-sm font-semibold text-sage-deep lg:text-[15px]" %>
         <% end %>
 
@@ -44,6 +44,11 @@
         <%= render layout: "pages/info_card",
               locals: { icon_name: "shirt", name: cards[:dress][:name] } do %>
           <p class="text-sm leading-relaxed text-ink-muted lg:text-[15px]"><%= cards[:dress][:body] %></p>
+        <% end %>
+
+        <%= render layout: "pages/info_card",
+              locals: { icon_name: "paw", name: cards[:pets][:name] } do %>
+          <p class="text-sm leading-relaxed text-ink-muted lg:text-[15px]"><%= cards[:pets][:body] %></p>
         <% end %>
 
         <%= render layout: "pages/info_card",
