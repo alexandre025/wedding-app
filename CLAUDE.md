@@ -149,6 +149,22 @@ accented capital — the "É" of "Élodie" — still only matches itself; that i
 accepted for a guest list. The predicate itself is a model constant so the
 controller, the view and the specs all name the same thing.
 
+## Generated files
+
+`db/schema.rb`, `db/cache_schema.rb`, `db/queue_schema.rb`, `db/cable_schema.rb`,
+`Gemfile.lock` and `package-lock.json` are written by a tool and never by hand —
+not even the schema's version line. Each changes only through the command that
+owns it: `bin/rails db:migrate` or `db:rollback` for the schema, `bundle install`
+(or `bundle update <gem> --conservative`) after editing the `Gemfile`,
+`npm install` for the Herb tooling. If that command cannot run — it is not
+allowed, it fails, the database is not there — stop and say so rather than
+writing what its output would have been.
+
+A hand-edited schema or lockfile looks exactly like a generated one, so nothing
+catches the difference until the next real run rewrites it, or until production
+installs a gem version the lockfile only claimed to resolve. `.claude/settings.json`
+denies edits to these paths so an agent cannot take the shortcut.
+
 ## Presenters
 
 A screen that reads rather than writes gets a plain object in `app/presenters`,

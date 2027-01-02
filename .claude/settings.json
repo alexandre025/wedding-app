@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(db/schema.rb)",
+      "Edit(db/cache_schema.rb)",
+      "Edit(db/queue_schema.rb)",
+      "Edit(db/cable_schema.rb)",
+      "Edit(Gemfile.lock)",
+      "Edit(package-lock.json)"
+    ]
+  }
+}
